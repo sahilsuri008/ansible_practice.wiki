@@ -1,0 +1,57 @@
+Welcome to the ansible_practice wiki!
+
+Different ways of using variables in playbooks:
+
+Example 1: Using vars
+
+---
+
+- name: Add a user
+  hosts: all
+  gather_facts: no
+  vars:
+   uname: sahil
+
+  tasks:
+  - name: Add a user
+    user:
+     name: "{{uname}}"
+     state: present
+
+  - name: get outut
+    command: grep sahil /etc/passwd
+    register: result
+
+  - name: display output
+    debug:
+     msg: "{{result.stdout_lines}}"
+
+
+Example 2: Using vars_files
+
+---
+
+- name: Add a user
+  hosts: all
+  gather_facts: no
+  vars_files:
+   vars/user.yaml
+
+  tasks:
+  - name: Add a user
+    user:
+     name: "{{uname}}"
+     state: absent
+
+  - name: get outut
+    command: grep sahil /etc/passwd
+    register: result
+
+  - name: display output
+    debug:
+     msg: "{{result.stdout_lines}}"
+
+The file vars/user.yaml has the following content
+
+uname: sahil
+
