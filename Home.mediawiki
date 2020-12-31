@@ -106,12 +106,15 @@ The updated playbook:
 Example 4: Using host_vars directory
 Add files with the same name as the hostname within the host_vars directory and define variables to use in the playbook.
 
+
 [root@ansible-test practice_vars]# cat host_vars/centos_cont1
 uname: sahil
 [root@ansible-test practice_vars]#
+
 [root@ansible-test practice_vars]# cat host_vars/centos_cont2
 uname: suri
 [root@ansible-test practice_vars]#
+
 
 There won't be any change in the playbook.
 
