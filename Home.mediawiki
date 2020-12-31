@@ -55,3 +55,49 @@ The file vars/user.yaml has the following content
 
 uname: sahil
 
+
+Example 3: Using variables in inventory file.
+
+Define variables in the inventory file directly as shown below and use them in playbooks.
+
+[centos]
+centos_cont[1:2]
+
+[ubuntu]
+python_con[1:5]
+
+[containers:children]
+centos
+ubuntu
+
+[containers:vars]
+ansible_connection=docker
+
+[centos:vars]
+uname=sahil
+
+[ubuntu:vars]
+uname=suri
+
+The updated playbook:
+
+[root@ansible-test practice_vars]# cat user_add.yaml
+---
+
+- name: Add a user
+  hosts: all
+  gather_facts: no
+
+  tasks:
+  - name: Add a user
+    user:
+     name: "{{uname}}"
+     state: absent
+
+  - name: get outut
+    shell: "grep -E 'sahil|suri' /etc/passwd"
+    register: result
+
+  - name: display output
+    debug:
+     var: result.stdout_lines
