@@ -120,3 +120,17 @@ uname: suri
 
 There won't be any change in the playbook.
 
+
+Example 5: Using group_vars
+
+We can specify variables for different inventory groups by adding named group files in the group_vars directory and specifying the variables in the specific group files. Given below is an example.
+
+[root@ansible-test practice_vars]# cat group_vars/centos
+
+uname: sahil
+
+[root@ansible-test practice_vars]# cat group_vars/ubuntu
+
+uname: suri
+
+
