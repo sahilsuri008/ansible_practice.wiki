@@ -134,3 +134,36 @@ uname: sahil
 uname: suri
 
 
+Example 6: Using include-vars module in the tasks section.
+
+[root@ansible-test practice_vars]# cat vars.yaml
+
+uname: sahil
+
+[root@ansible-test practice_vars]#
+
+[root@ansible-test practice_vars]# cat user_add.yaml
+
+---
+
+- name: Add a user
+  hosts: centos
+  gather_facts: no
+
+  tasks:
+  - name: Use include_vars module
+    include_vars:
+     file: vars.yaml
+
+  - name: Add a user
+    user:
+     name: "{{uname}}"
+     state: present
+
+  - name: get outut
+    shell: "grep -E 'sahil|suri' /etc/passwd"
+    register: result
+
+  - name: display output
+    debug:
+     var: result.stdout_lines
